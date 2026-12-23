@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Dharsudhan K V Portfolio"
+description = "A polished personal portfolio for Dharsudhan K V, presenting his learning journey across AI, data, automation, cybersecurity, BIM, and modern tools."
+version = "1.0.0"
+id = "artifacts/dharsudhan-portfolio"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21085
+
+[services.development]
+run = "pnpm --filter @workspace/dharsudhan-portfolio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/dharsudhan-portfolio", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/dharsudhan-portfolio/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21085"
+BASE_PATH = "/"
